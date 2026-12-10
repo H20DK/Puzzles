@@ -75,7 +75,7 @@ def add_record(
         records[key] = []
     record: Dict[str, object] = {
         "time": round(elapsed, 1),
-        "date": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "date": datetime.now().strftime("%d.%m.%Y %H:%M:%S"),
     }
     records[key].append(record)
     records[key].sort(key=lambda r: r["time"])  # type: ignore
