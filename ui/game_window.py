@@ -55,7 +55,7 @@ class GameWindow:
             on_close: Callback при закрытии окна.
         """
         self._parent: tk.Toplevel = parent
-        self._variant: int = variant  # ИЗМЕНЕНО: теперь вариант фиксирован
+        self._variant: int = variant  #  вариант фиксирован
         self._records: Dict[str, List[Dict[str, object]]] = records
         self._on_close: Callable[[], None] = on_close
 
@@ -65,7 +65,7 @@ class GameWindow:
         self._start_time: float = 0.0
         self._timer_id: Optional[str] = None
 
-        # ИЗМЕНЕНО: сохраняем ссылки на ячейки правого поля по индексу фрагмента
+        # сохраняем ссылки на ячейки правого поля по индексу фрагмента
         self._right_cells_by_piece: Dict[int, tk.Label] = {}
 
         self._init_game_state()
@@ -92,7 +92,7 @@ class GameWindow:
             f"Паззлы — {VARIANT_NAMES[self._variant]} (вариант "
             f"{self._variant + 1})"
         )
-        self._parent.geometry("700x580")  # ИЗМЕНЕНО: чуть выше (для кнопки)
+        self._parent.geometry("700x580")  
         self._parent.resizable(False, False)
         self._parent.configure(bg="#34495e")
 
@@ -189,7 +189,7 @@ class GameWindow:
         self._right_grid.pack()
 
         self._right_cells: List[tk.Label] = []
-        self._right_cells_by_piece = {}  # ИЗМЕНЕНО: сбрасываем словарь
+        self._right_cells_by_piece = {}  #  сбрасываем словарь
 
         for idx in range(NUM_PIECES):
             row: int = idx // GRID_SIZE
@@ -223,7 +223,7 @@ class GameWindow:
             )
             cell.grid(row=row, column=col, padx=1, pady=1)
             self._right_cells.append(cell)
-            # ИЗМЕНЕНО: сохраняем соответствие piece_idx -> cell
+            # сохраняем соответствие piece_idx -> cell
             self._right_cells_by_piece[piece_idx] = cell
 
         # === Нижние кнопки ===
@@ -232,7 +232,7 @@ class GameWindow:
 
         btn_config: dict = {
             "font": ("Arial", 11, "bold"),
-            "width": 13,  # ИЗМЕНЕНО: чуть уже, чтобы поместились 4 кнопки
+            "width": 13,  
             "height": 1,
             "relief": "flat",
             "cursor": "hand2",
@@ -250,7 +250,7 @@ class GameWindow:
         )
         btn_restart.pack(side="left", padx=5)
 
-        # === НОВАЯ КНОПКА: Подсказка ===
+        #  Подсказка
         self._btn_hint: tk.Button = tk.Button(
             btn_frame,
             text="💡 Подсказка",
@@ -339,7 +339,7 @@ class GameWindow:
         """Обрабатывает победу: останавливает таймер, сохраняет рекорд."""
         self._game_active = False
         self._stop_timer()
-        self._btn_hint.config(state="disabled")  # ИЗМЕНЕНО
+        self._btn_hint.config(state="disabled")  
 
         elapsed: float = time.time() - self._start_time
         time_str: str = format_time(elapsed)
@@ -368,7 +368,7 @@ class GameWindow:
         """
         self._game_active = False
         self._stop_timer()
-        self._btn_hint.config(state="disabled")  # ИЗМЕНЕНО
+        self._btn_hint.config(state="disabled")  
 
         expected: int = self._expected_piece + 1
         clicked: int = wrong_piece + 1
@@ -387,7 +387,7 @@ class GameWindow:
             f"Попробуйте ещё раз!",
         )
 
-    # === НОВЫЙ МЕТОД: Подсказка ===
+    # Подсказка
 
     def _show_hint(self) -> None:
         """
@@ -432,7 +432,7 @@ class GameWindow:
         except tk.TclError:
             pass  # Ячейка уже удалена
 
-    # === МЕТОДЫ ТАЙМЕРА (без изменений) ===
+    # МЕТОДЫ ТАЙМЕРА
 
     def _start_timer(self) -> None:
         """Запускает таймер игры."""
@@ -461,7 +461,6 @@ class GameWindow:
         except tk.TclError:
             pass
 
-    # === ИЗМЕНЁННЫЙ МЕТОД: Заново (тот же вариант) ===
 
     def _restart_game(self) -> None:
         """

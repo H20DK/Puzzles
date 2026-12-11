@@ -46,7 +46,7 @@ class VariantSelector:
     def _setup_ui(self) -> None:
         """Создаёт виджеты окна выбора."""
         self._parent.title("Выбор варианта")
-        self._parent.geometry("400x480")  # ИЗМЕНЕНО: чуть выше
+        self._parent.geometry("400x480")  
         self._parent.resizable(False, False)
         self._parent.configure(bg="#2c3e50")
         self._parent.protocol("WM_DELETE_WINDOW", self._on_cancel)
@@ -66,7 +66,7 @@ class VariantSelector:
 
         colors: list = [
             "#e74c3c", "#27ae60", "#2980b9", "#f39c12", "#8e44ad",
-            "#16a085",  # ИЗМЕНЕНО: цвет для "Моя картинка"
+            "#16a085", 
         ]
 
         # Встроенные варианты (0..4)
@@ -87,7 +87,7 @@ class VariantSelector:
             )
             btn.pack(pady=5)
 
-        # === НОВАЯ КНОПКА: Своя картинка ===
+        # Своя картинка
         btn_custom: tk.Button = tk.Button(
             btn_frame,
             text=f"📁 {VARIANT_NAMES[CUSTOM_VARIANT_INDEX]}",
@@ -100,7 +100,7 @@ class VariantSelector:
             activeforeground="white",
             relief="flat",
             cursor="hand2",
-            command=self._load_custom_image,  # НОВЫЙ ОБРАБОТЧИК
+            command=self._load_custom_image,  
         )
         btn_custom.pack(pady=5)
 
@@ -128,7 +128,6 @@ class VariantSelector:
         """
         self._on_select(variant)
 
-    # === НОВЫЙ МЕТОД ===
 
     def _load_custom_image(self) -> None:
         """
